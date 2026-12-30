@@ -1,0 +1,18 @@
+/* The size and colors of the host's own buttons in the formatting bar. */
+.PathKicker-PathBlockButton {
+    display: flex;
+    min-width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 7px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
+}
+
+.PathKicker-PathBlockButton:hover {
+    background: rgba(var(--center-channel-color-rgb), 0.08);
+    color: rgba(var(--center-channel-color-rgb), 0.8);
+}

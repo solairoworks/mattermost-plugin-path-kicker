@@ -1,0 +1,31 @@
+{
+    "id": "works.solairo.mattermost-plugin-path-kicker",
+    "name": "Path Kicker",
+    "description": "投稿内のWindowsのパスをエクスプローラーで開くボタンを表示します / Adds a button that opens Windows paths in posts in File Explorer",
+    "homepage_url": "https://github.com/solairoworks/mattermost-plugin-path-kicker",
+    "support_url": "https://github.com/solairoworks/mattermost-plugin-path-kicker/issues",
+    "icon_path": "assets/icon.svg",
+    "min_server_version": "11.7.0",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64",
+            "linux-arm64": "server/dist/plugin-linux-arm64"
+        }
+    },
+    "webapp": {
+        "bundle_path": "webapp/dist/main.js"
+    },
+    "settings_schema": {
+        "header": "",
+        "footer": "",
+        "settings": [
+            {
+                "key": "AdminNotice",
+                "display_name": "システム管理者からのお知らせ / Notice from the system admin",
+                "type": "longtext",
+                "help_text": "ヘルプの「使う前の準備」の前に表示します。書けるのは文字だけで、URLはリンクになります。空にすると、何も表示しません。 / Shown in the help, before the steps to set up a PC. Plain text only. URLs become links. Leave it empty to show nothing.",
+                "default": ""
+            }
+        ]
+    }
+}

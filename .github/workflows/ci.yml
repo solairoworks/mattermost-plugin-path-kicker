@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions: {}
+
+# A newer push makes the run for the older one useless.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # One job, because every job sets everything up again and is billed in whole minutes.
+  check:
+    name: Lint, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Setup node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Install npm packages
+        run: npm ci --no-audit --no-fund
+        working-directory: webapp
+
+      - name: Build the plugin
+        run: make dist
+
+      - name: Check the style
+        run: make check-style
+
+      - name: Test the server
+        run: go test -race ./server/...
+
+      - name: Test the webapp
+        run: npm test
+        working-directory: webapp
+
+      - name: Test the Windows handler
+        run: pwsh -NoProfile -File windows-client/handler.test.ps1
+
+      - name: Look for known security problems in dependencies
+        run: |
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./server/...
+          npm --prefix webapp audit --omit=dev
+
+      # Fails if the build changed a file that belongs in the repository.
+      - name: Check that generated files are up to date
+        run: git diff --exit-code

@@ -1,0 +1,18 @@
+bin/
+dist/
+webapp/src/manifest.ts
+server/manifest.go
+
+# Mac
+.DS_Store
+
+# Jetbrains
+.idea/
+
+# VS Code
+.vscode
+
+# Private notes
+CLAUDE.md
+AGENTS.md
+.claude/

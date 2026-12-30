@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path Kicker help</title>
+<link rel="stylesheet" href="public/help.css">
+</head>
+<body>
+<h1>Path Kicker help</h1>
+<p>Path Kicker opens the file and folder paths in posts in Windows File Explorer.</p>
+
+{{with .Notice}}<h2>Notice from your system admin</h2>
+<p class="notice">{{range .}}{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noreferrer">{{.URL}}</a>{{else}}{{.Text}}{{end}}{{end}}</p>
+
+{{end}}<h2>Before you start</h2>
+<p>Do this once on each PC you use. If several people share a PC, each of them does it with their own Windows account.</p>
+<ol>
+<li>Run <code>setup-mm-pathkicker.bat</code>, which your system admin provides. Its messages are in Japanese.</li>
+<li>When it shows <code>[完了]</code> (done), close the window.</li>
+<li>In Mattermost, go to Settings, Path Kicker, "Show the buttons for paths", choose "Show" and save.</li>
+</ol>
+<p>If you don't know where the file is, ask your system admin.</p>
+
+<h2>Post a path</h2>
+<ol>
+<li>Copy the path of a file or folder in File Explorer. On Windows 11, select it and press <code>Ctrl</code>+<code>Shift</code>+<code>C</code>. On Windows 10, hold <code>Shift</code>, right-click it and choose "Copy as path".</li>
+<li>Click the soccer ball below the Mattermost message box.</li>
+<li>Paste. You can leave the <code>"</code> around the path.</li>
+<li>Send the message with the send button or <code>Ctrl</code>+<code>Enter</code>.</li>
+</ol>
+
+<h2>Write it yourself</h2>
+<p>Put a line with only <code>```</code> above and below the path. Press <code>Shift</code>+<code>Enter</code> for a new line.</p>
+<pre>```
+Z:\folder\file.xlsx
+```</pre>
+<p>Within a sentence, put <code>`</code> around the path.</p>
+<pre>The file is at `Z:\folder\file.xlsx`.</pre>
+<ul>
+<li>Paths on a drive, like <code>Z:\</code>, and in a shared folder, like <code>\\server\share</code>, both work.</li>
+<li>You can write <code>¥</code> instead of <code>\</code>.</li>
+<li>A code block can hold one path. With two or more, no button appears.</li>
+</ul>
+
+<h2>Open a path</h2>
+<ul>
+<li>In a code block, point at the block and click the folder button that appears at the top right.</li>
+<li>Within a sentence, the path is a link. Click it.</li>
+</ul>
+<p>The first time, you are asked whether to open the link. Check it and allow it.</p>
+
+<h2>Change how files open</h2>
+<p>Go to Settings, Path Kicker, "When the path leads to a file".</p>
+<table>
+<tr><th>Setting</th><th>What happens</th></tr>
+<tr><td>Open the folder with the file selected</td><td>The folder opens and the file is selected.</td></tr>
+<tr><td>Open the file</td><td>The file opens in its usual app. Programs and scripts are never started; their folder opens instead.</td></tr>
+</table>
+
+<h2>If something doesn't work</h2>
+<table>
+<tr><th>Problem</th><th>What to check</th></tr>
+<tr><td>No button or link appears</td><td>Check that "Show the buttons for paths" is set to "Show". Paths within a sentence turn into links after you reload with <code>Ctrl</code>+<code>R</code>. The plugin only works on Windows.</td></tr>
+<tr><td>Nothing happens when you click</td><td>Check that you ran <code>setup-mm-pathkicker.bat</code> on this PC.</td></tr>
+<tr><td>A message says <code>見つかりません</code> (not found)</td><td>The file may have been moved or deleted, or you may not have access. For drives like <code>Z:</code>, check that the letter leads to the same place on your PC.</td></tr>
+<tr><td>A message says <code>このリンクは開けません</code> (can't open this link)</td><td>The path is written in a way that isn't supported, for example with <code>..</code> in it.</td></tr>
+</table>
+<p>If that doesn't help, ask your system admin.</p>
+
+<h2>Stop using it</h2>
+<p>Set "Show the buttons for paths" to "Hide". To undo the setup on the PC as well, run <code>uninstall-mm-pathkicker.bat</code>.</p>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path Kicker ヘルプ</title>
+<link rel="stylesheet" href="public/help.css">
+</head>
+<body>
+<h1>Path Kicker ヘルプ</h1>
+<p>Path Kickerは、投稿に書かれたファイルやフォルダのパスを、Windowsのエクスプローラーで開くためのプラグインです。</p>
+
+{{with .Notice}}<h2>システム管理者からのお知らせ</h2>
+<p class="notice">{{range .}}{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noreferrer">{{.URL}}</a>{{else}}{{.Text}}{{end}}{{end}}</p>
+
+{{end}}<h2>使う前の準備</h2>
+<p>準備は、使うPCごとに1回だけ必要です。1台のPCを何人かで使うときは、それぞれが自分のWindowsのアカウントで行います。</p>
+<ol>
+<li>システム管理者が用意した <code>setup-mm-pathkicker.bat</code> を実行します。</li>
+<li>「[完了]」と表示されたら、画面を閉じます。</li>
+<li>Mattermostの「設定」→「Path Kicker」→「パス展開ボタンの表示」で「表示する」を選び、保存します。</li>
+</ol>
+<p>ファイルがどこにあるか分からないときは、システム管理者に確認してください。</p>
+
+<h2>パスを投稿する</h2>
+<ol>
+<li>エクスプローラーでファイルやフォルダのパスをコピーします。Windows 11では、選んでから <code>Ctrl</code>+<code>Shift</code>+<code>C</code> を押します。Windows 10では、<code>Shift</code> を押しながら右クリックし、「パスのコピー」を選びます。</li>
+<li>Mattermostの入力欄の下にある、サッカーボールのボタンを押します。</li>
+<li>カーソルの位置に、そのまま貼り付けます。前後に付く <code>"</code> は、消さなくてかまいません。</li>
+<li>送信ボタンか <code>Ctrl</code>+<code>Enter</code> で投稿します。</li>
+</ol>
+
+<h2>自分で書く場合</h2>
+<p><code>```</code> だけの行で、パスの行を上下からはさみます。入力欄での改行は <code>Shift</code>+<code>Enter</code> です。</p>
+<pre>```
+Z:\folder\file.xlsx
+```</pre>
+<p>文の途中に書くときは、<code>`</code> でパスを囲みます。</p>
+<pre>資料は `Z:\folder\file.xlsx` にあります。</pre>
+<ul>
+<li><code>Z:\</code> のようなドライブのパスと、<code>\\server\share</code> のような共有フォルダのパスを使えます。</li>
+<li><code>\</code> の代わりに <code>¥</code> と書いてもかまいません。</li>
+<li>1つのコードブロックに書けるパスは1つです。2つ以上書くと、ボタンが出ません。</li>
+</ul>
+
+<h2>パスを開く</h2>
+<ul>
+<li>コードブロックでは、マウスを乗せると右上に出る、フォルダのボタンを押します。</li>
+<li>文の途中のパスは、リンクになっているので、そのまま押します。</li>
+</ul>
+<p>初めて押したときは、開いてよいか確認されます。内容を確かめて、許可してください。</p>
+
+<h2>開き方を変える</h2>
+<p>「設定」→「Path Kicker」→「ファイルパスが記述されている場合の挙動」で選べます。</p>
+<table>
+<tr><th>設定</th><th>動き</th></tr>
+<tr><td>該当ファイルを選択した状態で、フォルダを展開する</td><td>ファイルのあるフォルダが開き、そのファイルが選択されます。</td></tr>
+<tr><td>ファイルを開く</td><td>ファイルが、いつものアプリで開きます。プログラムやスクリプトは起動せず、フォルダが開きます。</td></tr>
+</table>
+
+<h2>うまくいかないとき</h2>
+<table>
+<tr><th>状況</th><th>確認すること</th></tr>
+<tr><td>ボタンもリンクも出ない</td><td>「パス展開ボタンの表示」が「表示する」になっているか確かめます。文の途中のパスは、設定を変えたあとに <code>Ctrl</code>+<code>R</code> で画面を読み込み直すとリンクになります。Windows以外では使えません。</td></tr>
+<tr><td>押しても何も起きない</td><td>そのPCで <code>setup-mm-pathkicker.bat</code> を実行したか確かめます。</td></tr>
+<tr><td>「見つかりません」と出る</td><td>ファイルが移動や削除をされたか、開く権限がない可能性があります。<code>Z:</code> などのドライブは、自分のPCでも同じ場所を指しているか確かめます。</td></tr>
+<tr><td>「このリンクは開けません」と出る</td><td>パスに <code>..</code> が含まれるなど、対応していない書き方です。</td></tr>
+</table>
+<p>解決しないときは、システム管理者に確認してください。</p>
+
+<h2>使うのをやめる</h2>
+<p>「パス展開ボタンの表示」を「表示しない」にします。PCのセットアップも元に戻すときは、<code>uninstall-mm-pathkicker.bat</code> を実行します。</p>
+</body>
+</html>
